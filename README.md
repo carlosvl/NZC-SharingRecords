@@ -128,6 +128,7 @@ graph TB
 
 - Sharing **rules** are not shown (Apex cannot read them)
 - Each object shows its 200 most recent shares; the Users tab reuses that data
+- To add another object, add it to `SHARE_OBJECTS` in `ObjectSharingController` and to `OBJECTS` in `objectSharingViewer.js`
 - The user picker lists users only, not groups or roles
 
 ---

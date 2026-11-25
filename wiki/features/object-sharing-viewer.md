@@ -36,5 +36,6 @@ Tab `Object_Sharing_Viewer` (LWC `objectSharingViewer`, target `lightning__Tab`)
 ## Not done / limits
 - Sharing rules are not shown (Apex cannot read them; needs a Metadata API callout via Named Credential).
 - No Jest test in this project; the kit-side test relies on kit stubs.
-- UI not yet click-tested in AF9 (Apex add/remove verified by anonymous Apex).
+- AF9 UI: tabs, filter and header were seen by the user (filter bug found and fixed). Add/Edit/Remove modal flows are verified at Apex level only (anonymous Apex), not confirmed end to end in the UI.
+- Kit copy of the page lacks the Scope 3 tab (list was edited directly in the project); re-sync before porting from the kit again.
 - Not visible in any Lightning app nav; open via App Launcher.

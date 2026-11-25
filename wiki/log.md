@@ -20,3 +20,6 @@ Append-only. Newest entries at the bottom. Heading format:
 
 ## [2026-11-25] ingest | Scope 3 Emissions Source added
 - Added Scope3EmssnSrc (share table Scope3EmssnSrcShare, Private OWD, verified in AF9) to the Apex allowlist, LWC tab list, README and object page. Edited the LWC list directly, not via the kit, so the kit copy lacks this tab.
+
+## [2026-11-25] ingest | Docs refresh
+- Corrected stale testing note, recorded kit drift and the steps to add an object, linked the GitHub repo.
