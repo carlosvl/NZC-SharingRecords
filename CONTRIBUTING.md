@@ -9,7 +9,7 @@ Thank you for your interest in contributing to the Object Sharing Viewer project
 1. Fork this repository to your GitHub account
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/NZC-Object-Sharing.git
+   git clone https://github.com/YOUR-USERNAME/NZC-SharingRecords.git
    ```
 
 ### 2. Set Up Development Environment

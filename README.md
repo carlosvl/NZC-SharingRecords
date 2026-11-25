@@ -46,8 +46,8 @@
 #### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_ORG/NZC-Object-Sharing.git
-cd NZC-Object-Sharing
+git clone https://github.com/carlosvl/NZC-SharingRecords.git
+cd NZC-SharingRecords
 ```
 
 #### 2. Authorize Your Org
@@ -157,7 +157,7 @@ This project is licensed under the **Apache License 2.0** - see the [LICENSE](LI
 
 ## 🐛 How to Report Bugs
 
-Found a bug or have a feature request? Please report it via [GitHub Issues](https://github.com/YOUR_GITHUB_ORG/NZC-Object-Sharing/issues).
+Found a bug or have a feature request? Please report it via [GitHub Issues](https://github.com/carlosvl/NZC-SharingRecords/issues).
 
 When reporting bugs, please include:
 
@@ -173,8 +173,8 @@ For security issues, see [SECURITY.md](SECURITY.md).
 ## 🆘 Support
 
 - 📚 **Documentation**: See the project [wiki](wiki/index.md) for architecture and decisions
-- 🐛 **Issues**: Report bugs via [GitHub Issues](https://github.com/YOUR_GITHUB_ORG/NZC-Object-Sharing/issues)
-- 💬 **Discussions**: Join the conversation in [GitHub Discussions](https://github.com/YOUR_GITHUB_ORG/NZC-Object-Sharing/discussions)
+- 🐛 **Issues**: Report bugs via [GitHub Issues](https://github.com/carlosvl/NZC-SharingRecords/issues)
+- 💬 **Discussions**: Join the conversation in [GitHub Discussions](https://github.com/carlosvl/NZC-SharingRecords/discussions)
 - 📧 **Contact**: Reach out to the maintainers for enterprise support
 
 ---
