@@ -14,3 +14,6 @@ Append-only. Newest entries at the bottom. Heading format:
 
 ## [2026-11-25] ingest | Users tab, header background, filter fix
 - Added Users sub-tab (all shares across both objects, editable), white header container, and fixed filter to use change event. Kit and project are now in sync.
+
+## [2026-11-25] ingest | OSS files
+- Added README, LICENSE (Apache 2.0), CODE_OF_CONDUCT, CONTRIBUTING, SECURITY, CODEOWNERS copied from NZC-Water-Footprint-Automation; README repo URLs are placeholders.
