@@ -1,0 +1,19 @@
+<template>
+    <lightning-modal-header label="Add Share"></lightning-modal-header>
+    <lightning-modal-body>
+        <template lwc:if={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert" data-id="error">
+                <h2>{error}</h2>
+            </div>
+        </template>
+        <div class="slds-p-around_small">
+            <lightning-record-picker label="Record" object-api-name={objectApiName} data-id="record-picker" onchange={handleRecord}></lightning-record-picker>
+            <lightning-record-picker label="Share with" object-api-name="User" data-id="user-picker" class="slds-m-top_small" onchange={handleUser}></lightning-record-picker>
+            <lightning-combobox label="Access level" value={accessLevel} options={accessOptions} data-id="access" class="slds-m-top_small" onchange={handleAccess}></lightning-combobox>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" data-id="cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button label="Save" variant="brand" data-id="save" class="slds-m-left_x-small" disabled={saveDisabled} onclick={handleSave}></lightning-button>
+    </lightning-modal-footer>
+</template>

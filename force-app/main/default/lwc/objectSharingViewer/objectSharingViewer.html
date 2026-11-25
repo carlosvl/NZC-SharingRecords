@@ -1,0 +1,55 @@
+<template>
+    <div class="slds-p-around_large">
+        <h1 class="slds-text-heading_large slds-m-bottom_medium">Object Sharing</h1>
+        <template lwc:if={notice}>
+            <div class={noticeClass} role="alert">
+                <span class="slds-assistive-text">{notice.variant}</span>
+                <h2 class="slds-col">{notice.message}</h2>
+                <div class="slds-notify__close">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" alternative-text="Dismiss" onclick={dismissNotice}></lightning-button-icon>
+                </div>
+            </div>
+        </template>
+        <lightning-tabset>
+            <template for:each={tabs} for:item="tab">
+                <lightning-tab key={tab.apiName} label={tab.label} value={tab.apiName}>
+                    <template lwc:if={tab.loading}>
+                        <div class="slds-is-relative slds-p-vertical_xx-large">
+                            <lightning-spinner alternative-text="Loading sharing data" size="medium"></lightning-spinner>
+                        </div>
+                    </template>
+                    <template lwc:elseif={tab.error}>
+                        <div class="slds-box slds-theme_error slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon icon-name="utility:error" size="small" alternative-text="Error" class="slds-m-right_small"></lightning-icon>
+                            <span class="slds-col">{tab.error}</span>
+                            <lightning-button label="Retry" data-api={tab.apiName} onclick={handleRetry}></lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:elseif={tab.showContent}>
+                        <lightning-card title="Sharing Settings" icon-name="standard:partner_fund_allocation">
+                            <div class="slds-grid slds-wrap slds-p-horizontal_medium">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input type="text" label="Internal org-wide default" value={tab.internal} read-only></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input type="text" label="External org-wide default" value={tab.external} read-only></lightning-input>
+                                </div>
+                            </div>
+                        </lightning-card>
+                        <lightning-card title="Record Shares" icon-name="standard:record" class="slds-m-top_medium">
+                            <lightning-button slot="actions" label="Add Share" data-id="add-share" data-api={tab.apiName} onclick={handleAddShare}></lightning-button>
+                            <div class="slds-p-horizontal_medium">
+                                <template lwc:if={tab.isEmpty}>
+                                    <p class="slds-text-align_center slds-p-around_large">No record shares found</p>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-datatable key-field="id" data={tab.shares} columns={columns} hide-checkbox-column data-api={tab.apiName} onrowaction={handleRowAction}></lightning-datatable>
+                                </template>
+                            </div>
+                        </lightning-card>
+                    </template>
+                </lightning-tab>
+            </template>
+        </lightning-tabset>
+    </div>
+</template>

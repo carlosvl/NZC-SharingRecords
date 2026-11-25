@@ -1,0 +1,12 @@
+<template>
+    <lightning-modal-header label="Remove share"></lightning-modal-header>
+    <lightning-modal-body>
+        <p class="slds-p-around_small">
+            Remove <strong>{personName}</strong>'s access to <strong>{recordName}</strong>? This cannot be undone.
+        </p>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" data-id="cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button label="Remove" variant="destructive" data-id="remove" class="slds-m-left_x-small" onclick={handleRemove}></lightning-button>
+    </lightning-modal-footer>
+</template>

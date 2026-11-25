@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Object Sharing Viewer</label>
+    <description>Opens the Object Sharing tab. Share rows are only returned to users who can read the Share objects (e.g. View All Data).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses>
+        <apexClass>ObjectSharingController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <tabSettings>
+        <tab>Object_Sharing_Viewer</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
