@@ -10,6 +10,7 @@ import RemoveShareModal from 'c/removeShareModal';
 const OBJECTS = [
     { apiName: 'StnryAssetEnvrSrc', label: 'Stationary Asset Environmental Source' },
     { apiName: 'VehicleAssetEmssnSrc', label: 'Vehicle Asset Emissions Source' },
+    { apiName: 'Scope3EmssnSrc', label: 'Scope 3 Emissions Source' },
 ];
 
 // Only manually-created shares can be edited or removed; owner/rule/team shares are system-managed.

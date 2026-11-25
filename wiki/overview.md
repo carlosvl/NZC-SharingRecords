@@ -11,8 +11,8 @@ updated: 2026-11-25
 # LWC-ObjectSharing overview
 
 SFDX project (API 68.0) with one LWC on its own Lightning tab that shows and edits
-sharing for two Net Zero Cloud objects: Stationary Asset Environmental Source and
-Vehicle Asset Emissions Source. Dev/verification org: alias `AF9`.
+sharing for three Net Zero Cloud objects: Stationary Asset Environmental Source,
+Vehicle Asset Emissions Source and Scope 3 Emissions Source. Dev/verification org: alias `AF9`.
 
 - Feature: [Object Sharing Viewer](features/object-sharing-viewer.md)
 - Object names and share tables: [NZC sharing objects](concepts/nzc-sharing-objects.md)

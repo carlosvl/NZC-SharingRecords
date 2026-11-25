@@ -12,7 +12,7 @@ private class ObjectSharingControllerTest {
 
     @IsTest
     static void returnsOwdForBothObjects() {
-        for (String api : new List<String>{ 'StnryAssetEnvrSrc', 'VehicleAssetEmssnSrc' }) {
+        for (String api : new List<String>{ 'StnryAssetEnvrSrc', 'VehicleAssetEmssnSrc', 'Scope3EmssnSrc' }) {
             ObjectSharingController.SharingInfo info = ObjectSharingController.getSharingInfo(api);
             Assert.areEqual(api, info.objectApiName);
             Assert.isNotNull(info.internalSharingModel, 'OWD missing for ' + api);

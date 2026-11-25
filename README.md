@@ -1,6 +1,6 @@
 # 🔐 Object Sharing Viewer
 
-> **A Salesforce Net Zero Cloud accelerator to view and manage record-level sharing for Stationary Asset Environmental Sources and Vehicle Asset Emissions Sources, built as a Lightning Web Component**
+> **A Salesforce Net Zero Cloud accelerator to view and manage record-level sharing for Stationary Asset Environmental Sources, Vehicle Asset Emissions Sources and Scope 3 Emissions Sources, built as a Lightning Web Component**
 
 [![Salesforce](https://img.shields.io/badge/Salesforce-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)](https://salesforce.com)
 [![Net Zero Cloud](https://img.shields.io/badge/Net_Zero_Cloud-FFB000?style=for-the-badge&logo=salesforce&logoColor=white)](https://help.salesforce.com/s/articleView?id=sf.net_zero_cloud_intro.htm)
@@ -16,11 +16,11 @@
 - **Record Shares**: Lists who each record is shared with, the access level, the row cause and the last modified date, with a link to the record
 - **Type-Ahead Filter**: Narrows the table as you type across record, person, access level and row cause
 - **Add, Edit and Remove**: Create, change (Read/Edit) or delete **Manual** shares from the row menu; owner, rule and team shares are read-only
-- **Users Tab**: One combined table of every share across both objects, sorted by person, with the same actions
+- **Users Tab**: One combined table of every share across all objects, sorted by person, with the same actions
 
 ### 🏗️ **Built For Safety**
 
-- **Allowlisted Objects**: Apex only accepts the two supported objects, so a client cannot query arbitrary share tables
+- **Allowlisted Objects**: Apex only accepts the supported objects, so a client cannot query arbitrary share tables
 - **User Mode**: Share queries and DML run with the caller's permissions (`USER_MODE`)
 - **Manual Shares Only**: Apex refuses to edit or delete non-Manual shares, even if called directly
 
@@ -28,6 +28,7 @@
 | ------ | -------- | ----------- |
 | Stationary Asset Environmental Source | `StnryAssetEnvrSrc` | `StnryAssetEnvrSrcShare` |
 | Vehicle Asset Emissions Source | `VehicleAssetEmssnSrc` | `VehicleAssetEmssnSrcShare` |
+| Scope 3 Emissions Source | `Scope3EmssnSrc` | `Scope3EmssnSrcShare` |
 
 ---
 
@@ -71,7 +72,7 @@ sf project deploy start --source-dir force-app --target-org MyOrg
 ### ⚡ Post-Deployment Configuration
 
 1. **Verify Net Zero Cloud Objects**
-   - Ensure `StnryAssetEnvrSrc` and `VehicleAssetEmssnSrc` (and their `Share` objects) exist in your org
+   - Ensure `StnryAssetEnvrSrc`, `VehicleAssetEmssnSrc` and `Scope3EmssnSrc` (and their `Share` objects) exist in your org
 2. **Assign Permissions**
 
    ```bash
@@ -84,7 +85,7 @@ sf project deploy start --source-dir force-app --target-org MyOrg
 
 ## 🎯 Usage
 
-1. Open the **Object Sharing** tab and pick **Stationary Asset Environmental Source**, **Vehicle Asset Emissions Source** or **Users**
+1. Open the **Object Sharing** tab and pick **Stationary Asset Environmental Source**, **Vehicle Asset Emissions Source**, **Scope 3 Emissions Source** or **Users**
 2. Type in the filter box to narrow the rows
 3. **Add Share** (object tabs): choose a record, a user and Read or Edit
 4. Use the row menu (caret) on a **Manual** row to **Edit** or **Remove** it
@@ -110,6 +111,7 @@ graph TB
     B --> F[ObjectSharingController]
     F --> G[StnryAssetEnvrSrcShare]
     F --> H[VehicleAssetEmssnSrcShare]
+    F --> J[Scope3EmssnSrcShare]
     F --> I[EntityDefinition]
 ```
 

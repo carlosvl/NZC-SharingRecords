@@ -3,7 +3,8 @@ public with sharing class ObjectSharingController {
     // NZC API names verified in org AF9.
     private static final Map<String, String> SHARE_OBJECTS = new Map<String, String>{
         'StnryAssetEnvrSrc' => 'StnryAssetEnvrSrcShare',
-        'VehicleAssetEmssnSrc' => 'VehicleAssetEmssnSrcShare'
+        'VehicleAssetEmssnSrc' => 'VehicleAssetEmssnSrcShare',
+        'Scope3EmssnSrc' => 'Scope3EmssnSrcShare'
     };
     private static final Integer MAX_ROWS = 200;
 

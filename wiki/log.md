@@ -17,3 +17,6 @@ Append-only. Newest entries at the bottom. Heading format:
 
 ## [2026-11-25] ingest | OSS files
 - Added README, LICENSE (Apache 2.0), CODE_OF_CONDUCT, CONTRIBUTING, SECURITY, CODEOWNERS copied from NZC-Water-Footprint-Automation; README repo URLs are placeholders.
+
+## [2026-11-25] ingest | Scope 3 Emissions Source added
+- Added Scope3EmssnSrc (share table Scope3EmssnSrcShare, Private OWD, verified in AF9) to the Apex allowlist, LWC tab list, README and object page. Edited the LWC list directly, not via the kit, so the kit copy lacks this tab.
