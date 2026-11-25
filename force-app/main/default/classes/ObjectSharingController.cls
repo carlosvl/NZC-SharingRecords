@@ -140,4 +140,32 @@ public with sharing class ObjectSharingController {
             throw new AuraHandledException(e.getMessage());
         }
     }
+
+    @AuraEnabled
+    public static void updateShare(String objectApiName, Id shareId, String shareAccess) {
+        String shareObject = SHARE_OBJECTS.get(objectApiName);
+        if (shareObject == null) {
+            throw new AuraHandledException('Unsupported object: ' + objectApiName);
+        }
+        if (shareAccess != 'Read' && shareAccess != 'Edit') {
+            throw new AuraHandledException('Access level must be Read or Edit.');
+        }
+        try {
+            // Only Manual shares are editable; owner/rule/team shares are system-managed.
+            List<SObject> rows = Database.queryWithBinds(
+                'SELECT Id FROM ' + shareObject + ' WHERE Id = :shareId AND RowCause = \'Manual\'',
+                new Map<String, Object>{ 'shareId' => shareId },
+                AccessLevel.USER_MODE
+            );
+            if (rows.isEmpty()) {
+                throw new AuraHandledException('Only manual shares can be edited.');
+            }
+            rows[0].put('AccessLevel', shareAccess);
+            Database.update(rows, true, AccessLevel.USER_MODE);
+        } catch (AuraHandledException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
 }

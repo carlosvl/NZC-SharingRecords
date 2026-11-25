@@ -8,3 +8,9 @@ Append-only. Newest entries at the bottom. Heading format:
 
 ## [2026-11-25] ingest | Object Sharing Viewer built
 - Added overview, feature page and NZC sharing objects page; corrected object API names to those verified in AF9.
+
+## [2026-11-25] ingest | Filter and edit share
+- Added per-tab type-ahead filter, Edit row action (editShareModal) and Apex updateShare; verified updateShare in AF9 via anonymous Apex.
+
+## [2026-11-25] ingest | Users tab, header background, filter fix
+- Added Users sub-tab (all shares across both objects, editable), white header container, and fixed filter to use change event. Kit and project are now in sync.

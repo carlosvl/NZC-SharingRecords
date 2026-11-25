@@ -46,4 +46,20 @@ private class ObjectSharingControllerTest {
             Assert.isTrue(true);
         }
     }
+
+    @IsTest
+    static void updateRejectsBadInput() {
+        try {
+            ObjectSharingController.updateShare('Account', UserInfo.getUserId(), 'Read');
+            Assert.fail('Expected AuraHandledException');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(true);
+        }
+        try {
+            ObjectSharingController.updateShare('StnryAssetEnvrSrc', UserInfo.getUserId(), 'All');
+            Assert.fail('Expected AuraHandledException');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(true);
+        }
+    }
 }

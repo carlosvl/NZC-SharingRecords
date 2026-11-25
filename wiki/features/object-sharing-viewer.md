@@ -7,6 +7,7 @@ sources:
   - force-app/main/default/lwc/objectSharingViewer/objectSharingViewer.js
   - force-app/main/default/lwc/addShareModal/addShareModal.js
   - force-app/main/default/lwc/removeShareModal/removeShareModal.js
+  - force-app/main/default/lwc/editShareModal/editShareModal.js
   - force-app/main/default/tabs/Object_Sharing_Viewer.tab-meta.xml
   - force-app/main/default/permissionsets/Object_Sharing_Viewer.permissionset-meta.xml
 updated: 2026-11-25
@@ -14,18 +15,21 @@ updated: 2026-11-25
 
 # Object Sharing Viewer
 
-Tab `Object_Sharing_Viewer` (LWC `objectSharingViewer`, target `lightning__Tab`), one sub-tab per object.
+Tab `Object_Sharing_Viewer` (LWC `objectSharingViewer`, target `lightning__Tab`), one sub-tab per object plus a **Users** sub-tab. Title and tab labels sit on a white `slds-theme_default` container so they stay readable over the app background image.
 
 - **Shows:** internal/external org-wide default (from `EntityDefinition`) and up to 200 record
   shares, newest first, with record name (linked) and user/group name.
 - **Add share:** modal with `lightning-record-picker` for record and User, access Read or Edit.
   Users only, no groups/roles. `addShare` inserts a Manual share.
-- **Remove:** row action only on `RowCause = Manual`; Apex enforces this too.
-- **Apex (`ObjectSharingController`, `with sharing`):** `getSharingInfo`, `addShare`, `removeShare`.
+- **Filter:** per-tab type-ahead search box, client-side, case-insensitive over record, person, access level and row cause (only the 200 loaded rows).
+- **Users tab:** one combined table of every share from both objects, sorted by user, built client-side from the already-loaded data (so it covers only the 200 most recent shares per object). Own filter; same Edit/Remove actions and modals; no Add Share button there.
+- **Edit / Remove:** row-menu (caret) actions, only on `RowCause = Manual`; Apex enforces this too. Edit changes Read/Edit via `updateShare` and the modal's Save is disabled until the level changes.
+- **Apex (`ObjectSharingController`, `with sharing`):** `getSharingInfo`, `addShare`, `updateShare`, `removeShare`.
   Allowlist of the two objects; share queries and DML run in `USER_MODE`. `getSharingInfo` is
   not cacheable so the UI sees changes after add/remove.
 - **Access:** permission set `Object_Sharing_Viewer` gives class + tab. Share rows only return
   for users who can read the Share objects (e.g. View All Data); add/remove need record ownership or Modify All.
+- **Gotcha:** `lightning-input` `.value` only updates through its `change` event; a filter using `oninput` + `event.target.value` sees an empty string in a real org (kit Jest stubs hid this).
 - **Gotcha:** an Apex parameter named `accessLevel` shadows the `AccessLevel.USER_MODE` enum
   (compile error); the parameter is `shareAccess`.
 
