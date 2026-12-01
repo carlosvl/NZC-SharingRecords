@@ -13,6 +13,22 @@ const OBJECTS = [
     { apiName: 'Scope3EmssnSrc', label: 'Scope 3 Emissions Source' },
 ];
 
+const CSV_HEADER = ['Object', 'Record', 'Record Id', 'Shared With', 'Access Level', 'Row Cause', 'Last Modified'];
+const csvField = (v) => {
+    let t = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; // CSV-injection guard
+    return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+
+// rows need objectLabel plus the share fields. RFC 4180, CRLF, UTF-8 BOM for Excel.
+export function buildSharesCsv(rows) {
+    const lines = rows.map((r) =>
+        [r.objectLabel, r.parentName, r.parentId, r.userOrGroupName, r.accessLevel, r.rowCause, r.lastModifiedDate].map(csvField).join(','),
+    );
+    return `\uFEFF${[CSV_HEADER.join(','), ...lines].join('\r\n')}\r\n`;
+}
+
+
 // Only manually-created shares can be edited or removed; owner/rule/team shares are system-managed.
 function getRowActions(row, doneCallback) {
     doneCallback(
@@ -87,6 +103,7 @@ export default class ObjectSharingViewer extends LightningElement {
                 internal: s.data?.internalSharingModel,
                 external: s.data?.externalSharingModel,
                 shares,
+                noRows: !shares.length,
                 showContent: !s.loading && !s.error && !!s.data,
                 isEmpty: !all.length,
                 noMatch: !!all.length && !shares.length,
@@ -106,6 +123,7 @@ export default class ObjectSharingViewer extends LightningElement {
             loading: this.sections.some((s) => s.loading),
             error: this.sections.find((s) => s.error)?.error ?? '',
             rows: shown,
+            noRows: !shown.length,
             isEmpty: !rows.length,
             noMatch: !!rows.length && !shown.length,
             hasRows: !!shown.length,
@@ -114,6 +132,32 @@ export default class ObjectSharingViewer extends LightningElement {
 
     get noticeClass() {
         return `slds-notify slds-notify_alert slds-alert_${this.notice?.variant} slds-m-bottom_medium`;
+    }
+
+    handleExport(event) {
+        const api = event.target.dataset.api;
+        let rows;
+        let prefix;
+        if (api) {
+            const t = this.tabs.find((x) => x.apiName === api);
+            rows = t.shares.map((r) => ({ ...r, objectLabel: t.label }));
+            prefix = api;
+        } else {
+            rows = this.users.rows;
+            prefix = 'all';
+        }
+        // Blob URLs and body-appended anchors are blocked under Lightning Web Security; a data: URI on a detached anchor works.
+        // shortcut: data URIs top out around 2MB, switch to a server-side ContentVersion download beyond that.
+        try {
+            const a = document.createElement('a');
+            a.href = `data:text/csv;charset=utf-8,${encodeURIComponent(buildSharesCsv(rows))}`;
+            a.download = `${prefix}-shares-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+        } catch (e) {
+            this.notice = { variant: 'error', message: `Export failed: ${e?.message || 'unknown error'}` };
+            return;
+        }
+        this.notice = { variant: 'success', message: `Exported ${rows.length} shares.` };
     }
 
     handleFilter(event) {

@@ -23,3 +23,9 @@ Append-only. Newest entries at the bottom. Heading format:
 
 ## [2026-11-25] ingest | Docs refresh
 - Corrected stale testing note, recorded kit drift and the steps to add an object, linked the GitHub repo.
+
+## [2026-11-30] ingest | Export CSV
+- Added Export CSV button (object tabs and Users tab) exporting the filtered rows; built via kit, ported with Apex wiring, deployed to AF9. Kit re-synced with the Scope 3 tab.
+
+## [2026-11-30] ingest | Export download fix
+- Blob/body-anchor download silently failed in AF9; switched to data: URI on a detached anchor, user confirmed it works. Kit copy still has the old version.

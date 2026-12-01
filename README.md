@@ -15,6 +15,7 @@
 - **Org-Wide Defaults**: Shows the internal and external sharing model for each object
 - **Record Shares**: Lists who each record is shared with, the access level, the row cause and the last modified date, with a link to the record
 - **Type-Ahead Filter**: Narrows the table as you type across record, person, access level and row cause
+- **Export CSV**: Download the rows currently shown (after filtering) as a CSV, with spreadsheet formula-injection protection
 - **Add, Edit and Remove**: Create, change (Read/Edit) or delete **Manual** shares from the row menu; owner, rule and team shares are read-only
 - **Users Tab**: One combined table of every share across all objects, sorted by person, with the same actions
 

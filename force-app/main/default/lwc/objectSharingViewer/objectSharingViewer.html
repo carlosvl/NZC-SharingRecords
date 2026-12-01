@@ -38,6 +38,7 @@
                             </div>
                         </lightning-card>
                         <lightning-card title="Record Shares" icon-name="standard:record" class="slds-m-top_medium">
+                            <lightning-button slot="actions" label="Export CSV" icon-name="utility:download" variant="neutral" data-id="export" data-api={tab.apiName} disabled={tab.noRows} onclick={handleExport} class="slds-m-right_x-small"></lightning-button>
                             <lightning-button slot="actions" label="Add Share" data-id="add-share" data-api={tab.apiName} onclick={handleAddShare}></lightning-button>
                             <div class="slds-p-horizontal_medium">
                                 <template lwc:if={tab.isEmpty}>
@@ -72,6 +73,7 @@
                 </template>
                 <template lwc:else>
                     <lightning-card title="Shares by User" icon-name="standard:people">
+                        <lightning-button slot="actions" label="Export CSV" icon-name="utility:download" variant="neutral" data-id="users-export" disabled={users.noRows} onclick={handleExport}></lightning-button>
                         <div class="slds-p-horizontal_medium">
                             <template lwc:if={users.isEmpty}>
                                 <p class="slds-text-align_center slds-p-around_large" data-id="users-empty">No shares found</p>
